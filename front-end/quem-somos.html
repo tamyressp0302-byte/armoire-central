@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quem Somos | Armoire Central</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="images/logoinv.png">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="css/armoire-auth-ui.css">
+    <link rel="stylesheet" href="css/acessibilidade.css">
+    <link rel="stylesheet" href="css/demonstracao.css">
+    <link rel="stylesheet" href="css/quem-somos.css">
+    <link rel="stylesheet" href="css/armoire-configuracoes.css">
+
+
+</head>
+
+<body class="about-page">
+
+<!-- ==========================================
+     BARRA SUPERIOR
+=========================================== -->
+
+<div class="top-bar">
+
+    FRETE GRÁTIS PARA TODO BRASIL EM COMPRAS ACIMA DE R$499
+
+</div>
+
+
+<!-- ==========================================
+     HEADER
+=========================================== -->
+
+<header class="header-home">
+
+    <div class="logo">
+
+        <a href="index.html">
+
+            <img
+                src="images/logo.PNG"
+                alt="Armoire Central"
+            >
+
+        </a>
+
+    </div>
+
+    <nav class="nav-desktop"></nav>
+
+    <div class="icons-home">
+
+        <i
+            class="fa-solid fa-magnifying-glass"
+            data-busca-demonstrativa
+            role="img"
+            aria-label="Busca demonstrativa indisponível"
+            title="Busca — demonstração indisponível"
+        ></i>
+
+        <button
+            type="button"
+            class="botao-conta"
+            aria-haspopup="dialog"
+            aria-label="Abrir minha conta"
+        >
+
+            <i class="fa-regular fa-user"
+               aria-hidden="true"></i>
+
+        </button>
+
+        <a
+            href="produtos.html"
+            class="icone-carrinho-home"
+            aria-label="Ver produtos e carrinho"
+        >
+
+            <i class="fa-solid fa-bag-shopping"></i>
+
+        </a>
+
+        <button
+            class="botao-menu"
+            id="abrirMenu"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menuLateral"
+            aria-label="Abrir menu"
+        >
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ==========================================
+     MENU HAMBÚRGUER
+=========================================== -->
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<aside
+    class="menu-lateral"
+    id="menuLateral"
+    inert
+    aria-hidden="true"
+>
+
+    <div class="menu-topo">
+
+        <span>MENU</span>
+
+        <button
+            id="fecharMenu"
+            type="button"
+            aria-label="Fechar menu"
+        >
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <nav class="menu-links">
+
+        <a href="index.html">
+            INÍCIO
+        </a>
+
+        <a href="produtos.html">
+            PRODUTOS
+        </a>
+
+        <a href="quem-somos.html" aria-current="page">
+            QUEM SOMOS
+        </a>
+
+        <a
+            href="#"
+            data-link-demonstrativo
+            aria-disabled="true"
+            tabindex="-1"
+            title="Demonstração — conteúdo indisponível"
+        >
+            FALE CONOSCO
+        </a>
+
+    </nav>
+
+    <div class="menu-inferior">
+
+        <p>ARMOIRE CENTRAL</p>
+
+        <span>PADRÃO BÁSICO. LEGADO ETERNO.</span>
+
+    </div>
+
+</aside>
+
+
+<!-- ==========================================
+     CONTEÚDO PRINCIPAL
+=========================================== -->
+
+<main class="about-main" id="conteudo">
+
+
+    <!-- BANNER PRINCIPAL -->
+
+    <section class="about-hero">
+
+        <div class="about-hero-copy">
+
+            <span class="about-kicker">
+                ARMOIRE CENTRAL / MANIFESTO
+            </span>
+
+            <h1>
+                Não apenas moda.
+                <br>
+                <em>Identidade.</em>
+            </h1>
+
+            <p>
+                O que você veste é uma extensão
+                de quem você é.
+            </p>
+
+            <a class="about-link" href="#historia">
+
+                CONHEÇA NOSSA ESSÊNCIA
+
+                <i class="fa-solid fa-arrow-down"
+                   aria-hidden="true"></i>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- NOSSA ESSÊNCIA -->
+
+    <section class="about-story" id="historia">
+
+        <div class="about-copy">
+
+            <span class="about-kicker">
+                01 / NOSSA ESSÊNCIA
+            </span>
+
+            <h2>
+                Criada para quem
+                <br>
+                não segue padrões.
+            </h2>
+
+            <p>
+                A Armoire Central nasce da vontade
+                de transformar o vestir em uma
+                experiência de expressão individual.
+                Nossa proposta une moda autoral,
+                personalidade e tecnologia,
+                valorizando a liberdade de construir
+                o próprio estilo.
+            </p>
+
+            <p>
+                Mais do que acompanhar tendências,
+                queremos abrir espaço para novas
+                interpretações do cotidiano.
+            </p>
+
+        </div>
+
+        <div class="about-photo">
+
+            <img
+                src="images/categoria-camisa.png"
+                alt="Peças da coleção Armoire Central"
+                loading="lazy"
+            >
+
+            <span>
+                ARMOIRE / EXPRESSÃO INDIVIDUAL
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- NOSSA FILOSOFIA -->
+
+    <section class="about-manifesto">
+
+        <span class="about-kicker">
+            02 / NOSSA FILOSOFIA
+        </span>
+
+        <h2>
+            O extraordinário
+            <br>
+            está nos <em>detalhes.</em>
+        </h2>
+
+        <p>
+            Cada peça carrega uma intenção.
+            Cada combinação conta uma história.
+            A sua.
+        </p>
+
+    </section>
+
+
+    <!-- MY ARMOIRE -->
+
+    <section class="about-story about-wardrobe">
+
+        <div class="about-outfit">
+
+            <img
+                src="images/fleece-frente.png"
+                alt="Agasalho Fleece"
+                loading="lazy"
+            >
+
+            <img
+                src="images/lumierecalca.png"
+                alt="Calça Lumiere"
+                loading="lazy"
+            >
+
+            <img
+                src="images/armoire-hat.png"
+                alt="Boné Armoire"
+                loading="lazy"
+            >
+
+        </div>
+
+        <div class="about-copy">
+
+            <span class="about-kicker">
+                03 / UMA NOVA EXPERIÊNCIA
+            </span>
+
+            <h2>MY ARMOIRE.</h2>
+
+            <p>
+                Seu estilo, suas escolhas.
+                Explore combinações de peças,
+                salve seus looks favoritos e
+                descubra novas possibilidades
+                antes de comprar.
+            </p>
+
+            <a
+                class="about-button"
+                href="my-armoire.html"
+            >
+
+                DESCUBRA O MY ARMOIRE
+
+                <span aria-hidden="true">↗</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- DUPLO ENDEREÇO -->
+
+    <section class="about-delivery">
+
+        <span class="about-kicker">
+            04 / PENSADA PARA VOCÊ
+        </span>
+
+        <i
+            class="fa-solid fa-location-dot"
+            aria-hidden="true"
+        ></i>
+
+        <h2>
+            Mais liberdade.
+            <br>
+            Menos imprevistos.
+        </h2>
+
+        <p>
+            Com a proposta de duplo endereço,
+            você pode cadastrar um endereço
+            principal e outro alternativo,
+            buscando maior flexibilidade
+            para receber suas compras.
+        </p>
+
+    </section>
+
+
+    <!-- ENCERRAMENTO -->
+
+    <section class="about-final">
+
+        <span class="about-kicker">
+            ARMOIRE CENTRAL
+        </span>
+
+        <h2>Vista sua essência.</h2>
+
+        <a
+            class="about-button"
+            href="produtos.html"
+        >
+
+            EXPLORAR COLEÇÃO
+
+            <span aria-hidden="true">↗</span>
+
+        </a>
+
+    </section>
+
+</main>
+
+
+<!-- ==========================================
+     RODAPÉ
+=========================================== -->
+
+<footer class="footer-home">
+
+    <div class="footer-logo">
+
+        <img
+            src="images/logoinv.png"
+            alt="Armoire Central"
+        >
+
+    </div>
+
+    <div class="footer-coluna">
+
+        <h4>ARMOIRE CENTRAL</h4>
+
+        <a href="quem-somos.html">
+            Quem somos
+        </a>
+
+        <a href="quem-somos.html#historia">
+            Nossa história
+        </a>
+
+        <a
+            href="#"
+            data-link-demonstrativo
+            aria-disabled="true"
+            tabindex="-1"
+        >
+            Contato
+        </a>
+
+    </div>
+
+    <div class="footer-coluna">
+
+        <h4>ATENDIMENTO</h4>
+
+        <a
+            href="#"
+            data-link-demonstrativo
+            aria-disabled="true"
+            tabindex="-1"
+        >
+            Fale conosco
+        </a>
+
+        <a
+            href="#"
+            data-link-demonstrativo
+            aria-disabled="true"
+            tabindex="-1"
+        >
+            Trocas e devoluções
+        </a>
+
+        <a
+            href="#"
+            data-link-demonstrativo
+            aria-disabled="true"
+            tabindex="-1"
+        >
+            Política de privacidade
+        </a>
+
+    </div>
+
+    <div class="footer-coluna">
+
+        <h4>REDES SOCIAIS</h4>
+
+        <a
+            href="#"
+            data-link-demonstrativo
+            aria-disabled="true"
+            tabindex="-1"
+        >
+            Instagram
+        </a>
+
+        <a
+            href="#"
+            data-link-demonstrativo
+            aria-disabled="true"
+            tabindex="-1"
+        >
+            TikTok
+        </a>
+
+    </div>
+
+    <div class="footer-copy">
+
+        © 2026 Armoire Central
+
+    </div>
+
+    <p class="aviso-demonstracao aviso-rodape">
+        Demonstração: busca, algumas páginas
+        institucionais e redes sociais indisponíveis.
+    </p>
+
+</footer>
+
+
+<!-- ==========================================
+     JAVASCRIPT
+=========================================== -->
+
+<script src="js/acessibilidade.js"></script>
+<script src="js/armoire-client.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const abrirMenu =
+        document.getElementById("abrirMenu");
+
+    const fecharMenu =
+        document.getElementById("fecharMenu");
+
+    const menuLateral =
+        document.getElementById("menuLateral");
+
+    const menuOverlay =
+        document.getElementById("menuOverlay");
+
+
+    function abrirMenuLateral() {
+
+        menuLateral.classList.add("aberto");
+
+        menuOverlay.classList.add("ativo");
+
+        document.body.classList.add("menu-aberto");
+
+        abrirMenu.setAttribute("aria-expanded", "true");
+
+        menuLateral.removeAttribute("inert");
+
+        menuLateral.setAttribute("aria-hidden", "false");
+
+        window.armoireDialogos?.abrir(menuLateral, {
+
+            nome: "Menu principal",
+
+            fechar: fecharMenuLateral,
+
+            inicial: fecharMenu,
+
+            origem: abrirMenu,
+
+            externos: [menuOverlay]
+
+        });
+
+    }
+
+
+    function fecharMenuLateral() {
+
+        menuLateral.classList.remove("aberto");
+
+        menuOverlay.classList.remove("ativo");
+
+        document.body.classList.remove("menu-aberto");
+
+        abrirMenu.setAttribute("aria-expanded", "false");
+
+        window.armoireDialogos?.fechar(menuLateral);
+
+        menuLateral.setAttribute("inert", "");
+
+        menuLateral.setAttribute("aria-hidden", "true");
+
+    }
+
+
+    menuLateral.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener(
+            "click",
+            fecharMenuLateral
+        );
+
+    });
+
+
+    abrirMenu.addEventListener(
+        "click",
+        abrirMenuLateral
+    );
+
+    fecharMenu.addEventListener(
+        "click",
+        fecharMenuLateral
+    );
+
+    menuOverlay.addEventListener(
+        "click",
+        fecharMenuLateral
+    );
+
+});
+
+</script>
+
+<script src="js/produtos-data.js"></script>
+
+<script src="js/armoire-supabase.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+<script src="js/armoire-auth-ui.js"></script>
+
+<script src="js/armoire-favoritos.js"></script>
+
+<script src="js/armoire-enderecos.js"></script>
+
+<script src="js/armoire-menu-extra.js"></script>
+
+<script src="js/demonstracao.js"></script>
+
+</body>
+
+</html>

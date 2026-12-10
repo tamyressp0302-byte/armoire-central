@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "Armoire Central",
+    "slug": "armoire_central",
+    "version": "1.0.3",
+    "orientation": "portrait",
+    "icon": "./assets/images/ac-icon.png",
+    "scheme": "armoirecentral",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": "./assets/expo.icon"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#111111",
+        "foregroundImage": "./assets/images/ac-android-foreground.png",
+        "backgroundImage": "./assets/images/ac-android-background.png",
+        "monochromeImage": "./assets/images/ac-android-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.tamir.armoirecentral",
+      "versionCode": 5
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#208AEF",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 76,
+          "android": {
+            "backgroundColor": "#111111",
+            "image": "./assets/images/ac-splash.png",
+            "imageWidth": 91
+          }
+        }
+      ],
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "71e78a10-3e43-4e98-90e2-5e43b88b4a8d"
+      }
+    },
+    "owner": "tamirespereira09"
+  }
+}

@@ -1,0 +1,561 @@
+
+/* ==========================================
+   ARMOIRE CENTRAL
+   QUEM SOMOS — EDITORIAL INSTITUCIONAL
+=========================================== */
+
+.about-main {
+
+    color: #031638;
+    overflow: hidden;
+
+}
+
+.about-main * {
+
+    box-sizing: border-box;
+
+}
+
+
+/* ==========================================
+   TIPOGRAFIA
+=========================================== */
+
+.about-main h1,
+.about-main h2 {
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-weight: 400;
+
+    letter-spacing: -0.045em;
+
+    line-height: 1.04;
+
+    margin: 20px 0 28px;
+
+}
+
+.about-main h2 {
+
+    font-size: clamp(38px, 5vw, 76px);
+
+}
+
+.about-main p {
+
+    font-size: 15px;
+
+    line-height: 1.95;
+
+    max-width: 570px;
+
+}
+
+.about-kicker {
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 2.5px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ==========================================
+   CABEÇALHO
+=========================================== */
+
+.about-page .header-home {
+
+    background: #031638;
+
+}
+
+
+/* ==========================================
+   BANNER PRINCIPAL
+=========================================== */
+
+.about-hero {
+
+    min-height: min(850px, 100svh);
+
+    display: flex;
+
+    align-items: flex-end;
+
+    padding: 150px 8% 90px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(3, 22, 56, 0.85),
+            rgba(3, 22, 56, 0.15)
+        ),
+
+        url("../images/banneraf.png")
+        center / cover;
+
+    color: #ffffff;
+
+}
+
+.about-hero h1 {
+
+    font-size: clamp(58px, 8vw, 120px);
+
+}
+
+.about-hero p {
+
+    color: #ffffff;
+
+}
+
+.about-hero-copy {
+
+    animation: about-enter 0.8s ease both;
+
+}
+
+.about-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    border-bottom: 1px solid #ffffff;
+
+    padding: 15px 0;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+}
+
+.about-link i {
+
+    transition: transform 0.3s ease;
+
+}
+
+.about-link:hover i {
+
+    transform: translateY(4px);
+
+}
+
+
+/* ==========================================
+   NOSSA ESSÊNCIA
+=========================================== */
+
+.about-story {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 8%;
+
+    align-items: center;
+
+    padding: 110px 8%;
+
+    scroll-margin-top: 100px;
+
+}
+
+.about-copy p {
+
+    color: #525b69;
+
+}
+
+.about-photo {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #f3f2ef;
+
+}
+
+.about-photo img {
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    object-fit: cover;
+
+    transition: transform 0.7s ease;
+
+}
+
+.about-photo:hover img {
+
+    transform: scale(1.025);
+
+}
+
+.about-photo span {
+
+    display: block;
+
+    position: relative;
+
+    padding: 16px;
+
+    background: #f3f2ef;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* ==========================================
+   NOSSA FILOSOFIA
+=========================================== */
+
+.about-manifesto {
+
+    background: #031638;
+
+    color: #ffffff;
+
+    padding: 100px 8%;
+
+    text-align: center;
+
+}
+
+.about-manifesto p {
+
+    margin: 0 auto;
+
+    color: #e0e4eb;
+
+}
+
+.about-manifesto em {
+
+    font-weight: 400;
+
+}
+
+
+/* ==========================================
+   MY ARMOIRE
+=========================================== */
+
+.about-wardrobe {
+
+    background: #f5f4f1;
+
+}
+
+.about-outfit {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 8px;
+
+}
+
+.about-outfit img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 220px;
+
+    object-fit: contain;
+
+    background: #ffffff;
+
+    transition: opacity 0.3s ease;
+
+}
+
+.about-outfit img:hover {
+
+    opacity: 0.85;
+
+}
+
+.about-outfit img:first-child {
+
+    grid-row: span 2;
+
+    height: 448px;
+
+}
+
+
+/* ==========================================
+   BOTÕES
+=========================================== */
+
+.about-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+    border: 1px solid currentColor;
+
+    padding: 18px 22px;
+
+    margin-top: 15px;
+
+    color: inherit;
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 1.3px;
+
+    transition:
+
+        background 0.25s ease,
+
+        color 0.25s ease;
+
+}
+
+.about-button:hover {
+
+    background: #031638;
+
+    color: #ffffff;
+
+}
+
+.about-button span {
+
+    font-size: 16px;
+
+    transition: transform 0.25s ease;
+
+}
+
+.about-button:hover span {
+
+    transform: translate(3px, -3px);
+
+}
+
+
+/* ==========================================
+   DUPLO ENDEREÇO
+=========================================== */
+
+.about-delivery {
+
+    text-align: center;
+
+    padding: 100px 8%;
+
+    background: #ffffff;
+
+}
+
+.about-delivery p {
+
+    margin: 0 auto;
+
+    color: #525b69;
+
+}
+
+.about-delivery i {
+
+    display: block;
+
+    font-size: 28px;
+
+    margin: 30px auto 0;
+
+}
+
+
+/* ==========================================
+   ENCERRAMENTO
+=========================================== */
+
+.about-final {
+
+    background: #031638;
+
+    color: #ffffff;
+
+    padding: 100px 8%;
+
+    text-align: center;
+
+}
+
+.about-final .about-button:hover {
+
+    background: #ffffff;
+
+    color: #031638;
+
+}
+
+
+/* ==========================================
+   ACESSIBILIDADE
+=========================================== */
+
+.about-main a:focus-visible {
+
+    outline: 2px solid currentColor;
+
+    outline-offset: 5px;
+
+}
+
+
+/* ==========================================
+   ANIMAÇÕES
+=========================================== */
+
+@keyframes about-enter {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(18px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================
+   RESPONSIVIDADE
+=========================================== */
+
+@media (max-width: 760px) {
+
+    .about-story {
+
+        grid-template-columns: 1fr;
+
+        padding: 65px 6%;
+
+        gap: 35px;
+
+    }
+
+    .about-hero {
+
+        padding: 145px 6% 60px;
+
+        min-height: 75svh;
+
+    }
+
+    .about-hero h1 {
+
+        font-size: clamp(42px, 10vw, 72px);
+
+    }
+
+    .about-main h2 {
+
+        font-size: clamp(34px, 8vw, 52px);
+
+    }
+
+    .about-manifesto,
+    .about-final,
+    .about-delivery {
+
+        padding: 65px 6%;
+
+    }
+
+    .about-outfit img {
+
+        height: 150px;
+
+    }
+
+    .about-outfit img:first-child {
+
+        height: 308px;
+
+    }
+
+    .about-main p {
+
+        font-size: 14px;
+
+    }
+
+    .about-button {
+
+        max-width: 100%;
+
+        gap: 15px;
+
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-hero-copy {
+
+        animation: none;
+
+    }
+
+    .about-main * {
+
+        transition: none !important;
+
+    }
+
+}

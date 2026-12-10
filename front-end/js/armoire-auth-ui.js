@@ -287,7 +287,7 @@
                             aria-hidden="true"></i>
 
                         <span>
-                            Configurações (demonstração)
+                            Configurações
                         </span>
 
                         <i
@@ -858,32 +858,630 @@
         },
 
         configuracoes: {
-            titulo: 'Configurações — demonstração',
-            texto: 'Área demonstrativa. A edição de informações pessoais e preferências não está disponível.'
-        }
+    titulo: 'Configurações',
+    texto: 'Gerencie sua conta e suas informações pessoais.'
+}
     };
 
-    function abrirSecaoConta(secao) {
-        const dados = secoesConta[secao];
 
-        if (!dados) return;
-        if (!session?.user) { abrirConta(); return; }
+/* ==========================================
+   ARMOIRE CENTRAL — CONFIGURAÇÕES
+========================================== */
 
-        $('ac-account-home').hidden = true;
-        $('ac-account-detail').hidden = false;
+function renderizarConfiguracoes(conteudo) {
 
-        $('ac-detail-title').textContent = dados.titulo;
+    const usuario = session?.user;
 
-        const conteudo = $('ac-detail-content');
-        conteudo.replaceChildren();
+    if (!usuario || !sb) return;
 
-        const descricao = document.createElement('p');
+    conteudo.innerHTML = `
+        <div class="ac-settings">
 
-        descricao.className = 'ac-detail-description';
-        descricao.textContent = dados.texto;
+            <p class="ac-settings-intro">
+                Gerencie sua conta e personalize
+                suas informações na Armoire Central.
+            </p>
 
-        conteudo.appendChild(descricao);
+            <h3>INFORMAÇÕES PESSOAIS</h3>
+
+            <button type="button" data-setting="nome">
+                <i class="fa-regular fa-user"></i>
+                <span>Alterar nome</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <button type="button" data-setting="email">
+                <i class="fa-regular fa-envelope"></i>
+                <span>Alterar e-mail</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <button type="button" data-setting="conta">
+                <i class="fa-regular fa-id-card"></i>
+                <span>Informações da conta</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <h3>SEGURANÇA E PRIVACIDADE</h3>
+
+            <button type="button" data-setting="senha">
+                <i class="fa-solid fa-lock"></i>
+                <span>Alterar senha</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <button type="button" data-setting="privacidade">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Privacidade e dados</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <h3>SUPORTE</h3>
+
+            <button type="button" data-setting="contato">
+                <i class="fa-solid fa-headset"></i>
+                <span>Central de atendimento</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <button type="button" data-setting="sobre">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Sobre o sistema</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <button type="button"
+                    class="ac-settings-danger"
+                    data-setting="excluir">
+                <i class="fa-regular fa-trash-can"></i>
+                <span>Solicitar exclusão da conta</span>
+            </button>
+
+            <button type="button"
+                    class="ac-settings-logout"
+                    data-setting="sair">
+                SAIR DA CONTA
+            </button>
+
+            <div class="ac-settings-footer">
+                ARMOIRE CENTRAL
+                <small>Versão 1.0</small>
+            </div>
+
+        </div>
+    `;
+
+    conteudo.querySelectorAll('[data-setting]')
+        .forEach(botao => {
+            botao.addEventListener('click', () => {
+                abrirConfiguracao(
+                    botao.dataset.setting,
+                    conteudo
+                );
+            });
+        });
+}
+
+
+function abrirConfiguracao(tipo, conteudo) {
+
+    const usuario = session?.user;
+
+    if (!usuario || !sb) return;
+
+    if (tipo === 'contato') {
+        window.location.href = 'fale-conosco.html';
+        return;
     }
+
+    if (tipo === 'sair') {
+        $('ac-logout').click();
+        return;
+    }
+
+    const titulos = {
+        nome: 'Alterar nome',
+        email: 'Alterar e-mail',
+        senha: 'Alterar senha',
+        conta: 'Informações da conta',
+        privacidade: 'Privacidade e dados',
+        sobre: 'Sobre o sistema',
+        excluir: 'Exclusão da conta'
+    };
+
+    $('ac-detail-title').textContent = titulos[tipo];
+
+    conteudo.innerHTML = `
+        <div class="ac-settings">
+            <button type="button" id="acs-back">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Voltar às configurações</span>
+            </button>
+
+            <div id="acs-content"></div>
+
+            <p id="acs-message"
+               role="status"
+               aria-live="polite"></p>
+        </div>
+    `;
+
+    const area = conteudo.querySelector('#acs-content');
+    const mensagem = conteudo.querySelector('#acs-message');
+
+    conteudo.querySelector('#acs-back')
+        .addEventListener('click', () => {
+            abrirSecaoConta('configuracoes');
+        });
+
+    function informar(texto, erro = false) {
+        mensagem.textContent = texto;
+        mensagem.className = erro
+            ? 'acs-error'
+            : 'acs-success';
+    }
+
+    const nomeAtual =
+        usuario.user_metadata?.full_name ||
+        usuario.user_metadata?.nome ||
+        usuario.user_metadata?.name ||
+        'Cliente';
+
+
+    /* ALTERAR NOME */
+
+    if (tipo === 'nome') {
+
+        area.innerHTML = `
+            <form class="acs-form">
+                <label for="acs-name">Nome completo</label>
+
+                <input id="acs-name"
+                       type="text"
+                       autocomplete="name"
+                       minlength="2"
+                       maxlength="100"
+                       required>
+
+                <button type="submit" class="acs-save">
+                    SALVAR ALTERAÇÕES
+                </button>
+            </form>
+        `;
+
+        area.querySelector('#acs-name').value = nomeAtual;
+    }
+
+
+    /* ALTERAR E-MAIL */
+
+    if (tipo === 'email') {
+
+        area.innerHTML = `
+            <form class="acs-form">
+                <label>E-mail atual</label>
+
+                <input id="acs-current-email"
+                       type="email"
+                       readonly>
+
+                <label for="acs-email">Novo e-mail</label>
+
+                <input id="acs-email"
+                       type="email"
+                       autocomplete="email"
+                       required>
+
+                <p>
+                    A alteração poderá exigir confirmação
+                    por e-mail para sua segurança.
+                </p>
+
+                <button type="submit" class="acs-save">
+                    ALTERAR E-MAIL
+                </button>
+            </form>
+        `;
+
+        area.querySelector('#acs-current-email').value =
+            usuario.email || '';
+    }
+
+
+    /* ALTERAR SENHA */
+
+    if (tipo === 'senha') {
+
+        area.innerHTML = `
+            <form class="acs-form">
+
+                <label for="acs-current-password">
+                    Senha atual
+                </label>
+
+                <input id="acs-current-password"
+                       type="password"
+                       autocomplete="current-password"
+                       required>
+
+                <label for="acs-password">
+                    Nova senha
+                </label>
+
+                <input id="acs-password"
+                       type="password"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required>
+
+                <label for="acs-confirm">
+                    Confirme a nova senha
+                </label>
+
+                <input id="acs-confirm"
+                       type="password"
+                       autocomplete="new-password"
+                       required>
+
+                <p>
+                    Utilize pelo menos oito caracteres.
+                </p>
+
+                <button type="submit" class="acs-save">
+                    ATUALIZAR SENHA
+                </button>
+
+            </form>
+        `;
+    }
+
+
+    /* INFORMAÇÕES DA CONTA */
+
+    if (tipo === 'conta') {
+
+        area.innerHTML = `
+            <div class="acs-info">
+                <label>Nome completo</label>
+                <p id="acs-info-name"></p>
+
+                <label>E-mail cadastrado</label>
+                <p id="acs-info-email"></p>
+
+                <label>Cliente desde</label>
+                <p id="acs-info-date"></p>
+            </div>
+        `;
+
+        area.querySelector('#acs-info-name').textContent =
+            nomeAtual;
+
+        area.querySelector('#acs-info-email').textContent =
+            usuario.email || 'Não informado';
+
+        area.querySelector('#acs-info-date').textContent =
+            usuario.created_at
+                ? new Date(usuario.created_at)
+                    .toLocaleDateString('pt-BR')
+                : 'Não informado';
+    }
+
+
+    /* PRIVACIDADE */
+
+    if (tipo === 'privacidade') {
+
+        area.innerHTML = `
+            <div class="acs-info">
+
+                <h4>Seus dados pessoais</h4>
+
+                <p>
+                    A Armoire Central utiliza informações
+                    da sua conta para disponibilizar
+                    os serviços da plataforma.
+                </p>
+
+                <h4>Gerenciamento de dados</h4>
+
+                <p>
+                    Você pode atualizar suas informações
+                    pessoais nas configurações e solicitar
+                    informações, correções ou exclusão
+                    de dados através do atendimento.
+                </p>
+
+                <a class="acs-save" href="fale-conosco.html">
+                    ENTRAR EM CONTATO
+                </a>
+
+            </div>
+        `;
+    }
+
+
+    /* SOBRE O SISTEMA */
+
+    if (tipo === 'sobre') {
+
+        area.innerHTML = `
+            <div class="acs-info">
+
+                <h4>ARMOIRE CENTRAL</h4>
+
+                <p>Versão 1.0</p>
+
+                <p>
+                    Plataforma de comércio eletrônico
+                    de roupas autorais, desenvolvida
+                    como Trabalho de Conclusão de Curso
+                    em Desenvolvimento de Sistemas.
+                </p>
+
+                <p>
+                    Elegância, qualidade e autenticidade.
+                </p>
+
+            </div>
+        `;
+    }
+
+
+    /* SOLICITAÇÃO DE EXCLUSÃO */
+
+    if (tipo === 'excluir') {
+
+        area.innerHTML = `
+            <div class="acs-info">
+
+                <h4>Solicitar exclusão da conta</h4>
+
+                <p>
+                    A exclusão da conta poderá afetar
+                    seus favoritos, endereços e looks
+                    armazenados na plataforma.
+                </p>
+
+                <p>
+                    Para solicitar a exclusão, entre
+                    em contato com nossa central
+                    de atendimento.
+                </p>
+
+                <p>
+                    Nenhum dado será excluído
+                    automaticamente nesta etapa.
+                </p>
+
+                <a class="acs-save acs-delete"
+                   href="fale-conosco.html">
+                    ACESSAR ATENDIMENTO
+                </a>
+
+            </div>
+        `;
+    }
+
+
+    /* PROCESSAMENTO DOS FORMULÁRIOS */
+
+    const formulario = area.querySelector('form');
+
+    if (!formulario) return;
+
+    formulario.addEventListener('submit', async evento => {
+
+        evento.preventDefault();
+
+        const botao = formulario.querySelector(
+            'button[type="submit"]'
+        );
+
+        if (botao.disabled) return;
+
+        botao.disabled = true;
+
+        informar('Processando solicitação...');
+
+        try {
+
+            const { data: autenticacao, error: erroAuth } =
+                await sb.auth.getUser();
+
+            if (erroAuth) throw erroAuth;
+
+            if (autenticacao.user?.id !== usuario.id) {
+                throw new Error(
+                    'Sua sessão foi alterada. Entre novamente.'
+                );
+            }
+
+
+            /* SALVAR NOME */
+
+            if (tipo === 'nome') {
+
+                const nome = area
+                    .querySelector('#acs-name')
+                    .value.trim();
+
+                if (nome.length < 2) {
+                    throw new Error(
+                        'Informe um nome válido.'
+                    );
+                }
+
+                const { data: perfil, error: erroPerfil } =
+                    await sb.from('profiles')
+                        .update({ full_name: nome })
+                        .eq('id', usuario.id)
+                        .select('id')
+                        .single();
+
+                if (erroPerfil) throw erroPerfil;
+
+                if (!perfil) {
+                    throw new Error(
+                        'Perfil não encontrado.'
+                    );
+                }
+
+                const { error } =
+                    await sb.auth.updateUser({
+                        data: {
+                            full_name: nome,
+                            nome: nome
+                        }
+                    });
+
+                if (error) {
+                    throw new Error(
+                        'Nome salvo no perfil, mas a ' +
+                        'sincronização da conta falhou. ' +
+                        'Tente salvar novamente.'
+                    );
+                }
+
+                informar('Nome atualizado com sucesso!');
+            }
+
+
+            /* SALVAR E-MAIL */
+
+            if (tipo === 'email') {
+
+                const email = area
+                    .querySelector('#acs-email')
+                    .value.trim().toLowerCase();
+
+                if (email === usuario.email?.toLowerCase()) {
+                    throw new Error(
+                        'Informe um e-mail diferente do atual.'
+                    );
+                }
+
+                const { error } =
+                    await sb.auth.updateUser({ email });
+
+                if (error) throw error;
+
+                informar(
+                    'Solicitação processada. Confira sua ' +
+                    'caixa de entrada para possíveis confirmações.'
+                );
+            }
+
+
+            /* SALVAR SENHA */
+
+            if (tipo === 'senha') {
+
+                const atual = area
+                    .querySelector('#acs-current-password')
+                    .value;
+
+                const senha = area
+                    .querySelector('#acs-password')
+                    .value;
+
+                const confirmacao = area
+                    .querySelector('#acs-confirm')
+                    .value;
+
+                if (senha.length < 8) {
+                    throw new Error(
+                        'A senha deve ter pelo menos 8 caracteres.'
+                    );
+                }
+
+                if (senha !== confirmacao) {
+                    throw new Error(
+                        'As novas senhas não coincidem.'
+                    );
+                }
+
+                if (senha === atual) {
+                    throw new Error(
+                        'Escolha uma senha diferente da atual.'
+                    );
+                }
+
+                const { error: erroValidacao } =
+                    await sb.auth.signInWithPassword({
+                        email: autenticacao.user.email,
+                        password: atual
+                    });
+
+                if (erroValidacao) {
+                    throw new Error(
+                        'Não foi possível validar a senha atual.'
+                    );
+                }
+
+                const { error } =
+                    await sb.auth.updateUser({
+                        password: senha
+                    });
+
+                if (error) throw error;
+
+                formulario.reset();
+
+                informar('Senha atualizada com sucesso!');
+            }
+
+        } catch (erro) {
+
+            console.error('Armoire Configurações:', erro);
+
+            informar(
+                erro.message ||
+                'Não foi possível concluir a operação.',
+                true
+            );
+
+        } finally {
+
+            botao.disabled = false;
+
+        }
+
+    });
+
+}
+
+    
+function abrirSecaoConta(secao) {
+    const dados = secoesConta[secao];
+
+    if (!dados) return;
+
+    if (!session?.user) {
+        abrirConta();
+        return;
+    }
+
+    $('ac-account-home').hidden = true;
+    $('ac-account-detail').hidden = false;
+
+    $('ac-detail-title').textContent = dados.titulo;
+
+    const conteudo = $('ac-detail-content');
+    conteudo.replaceChildren();
+
+    if (secao === 'configuracoes') {
+        renderizarConfiguracoes(conteudo);
+        return;
+    }
+
+    const descricao = document.createElement('p');
+
+    descricao.className = 'ac-detail-description';
+    descricao.textContent = dados.texto;
+
+    conteudo.appendChild(descricao);
+}
+
 
     function voltarMinhaConta() {
         $('ac-account-detail').hidden = true;
